@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Tómbola · Gran Rifa</title>
+  <meta name="theme-color" content="#0a1a5c">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%23ffc81e'/%3E%3Ccircle cx='50' cy='50' r='27' fill='white'/%3E%3Ctext x='50' y='62' font-size='34' text-anchor='middle' font-family='Arial Black,Arial' font-weight='900' fill='%230a1a5c'%3E7%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div class="app">
+    <div class="bunting" aria-hidden="true"></div>
+
+    <header class="topbar">
+      <button class="icon-btn" id="btnMenu" data-icon="menu" title="Mis sorteos guardados" aria-label="Mis sorteos"></button>
+      <div class="brand">
+        <div class="eyebrow">Tómbola · Rifa solidaria</div>
+        <h1 id="title">Tómbola</h1>
+        <div class="meta"><span id="created"></span><span class="saved" id="saved"></span></div>
+      </div>
+      <nav class="top-actions">
+        <button class="btn btn-ghost" id="btnRegistry" data-icon="users" title="Nombres y teléfonos de cada rifa (15 números por rifa)"><span>Registro</span></button>
+        <button class="btn btn-ghost" id="btnEdit" data-icon="pencil" title="Rango, premios y números inexistentes"><span>Configurar</span></button>
+        <button class="btn btn-ghost" id="btnCsv" data-icon="download" title="Descargar resultados en CSV (Excel)"><span>Exportar</span></button>
+        <button class="icon-btn" id="btnSound" title="Sonido" aria-label="Sonido"></button>
+        <button class="icon-btn" id="btnFull" data-icon="maximize" title="Pantalla completa" aria-label="Pantalla completa"></button>
+      </nav>
+    </header>
+
+    <main class="layout">
+      <aside class="panel">
+        <div class="panel-head"><h2>Premios</h2><span class="count" id="prizeCount"></span></div>
+        <div class="scroll"><ol class="prize-list" id="prizeList"></ol></div>
+      </aside>
+
+      <section class="stage" id="stage">
+        <div class="beam" aria-hidden="true"></div>
+        <div class="drum" id="drum"></div>
+        <div class="stage-top">
+          <div class="now"><span class="now-dot"></span><div><div class="now-k">En juego</div><div class="now-v" id="nowPrize">—</div></div></div>
+          <div class="status" id="status"></div>
+        </div>
+        <div class="result hidden" id="result"></div>
+        <div class="controls">
+          <button class="btn-big btn-big-water" id="btnAgua" data-icon="drop" title="Saca una rifa y un número que no ganan premio"><span>Al agua</span></button>
+          <button class="btn-big btn-big-draw" id="btnDraw" data-icon="shuffle"><span>Sortear</span></button>
+        </div>
+        <div class="hint"><kbd>Espacio</kbd> para sortear</div>
+      </section>
+
+      <aside class="panel side">
+        <div class="stats" id="stats"></div>
+        <div class="panel-head"><h2>Rifas</h2><span class="count" id="boardCount"></span></div>
+        <div class="scroll board-wrap">
+          <div class="board" id="board"></div>
+          <div class="legend">
+            <span><i class="lg-free"></i>Disponible</span>
+            <span><i class="lg-win"></i>Con ganador</span>
+            <span><i class="lg-agua"></i>Al agua</span>
+            <span><i class="lg-no"></i>No existe</span>
+          </div>
+        </div>
+        <div class="panel-head"><h2>Historial</h2></div>
+        <div class="scroll history-wrap"><ul class="history" id="history"></ul></div>
+      </aside>
+    </main>
+  </div>
+
+  <div class="drawer" id="drawer">
+    <div class="backdrop" data-close-drawer></div>
+    <div class="sheet">
+      <div class="sheet-head">
+        <div><div class="eyebrow">Guardados en este equipo</div><h3>Mis sorteos</h3></div>
+        <button class="icon-btn" data-close-drawer data-icon="x" aria-label="Cerrar"></button>
+      </div>
+      <div class="sheet-tools">
+        <button class="btn btn-primary w100" id="btnNew" data-icon="plus"><span>Nuevo sorteo</span></button>
+        <div class="search"><span data-icon="search"></span><input id="drawerSearch" placeholder="Buscar por nombre o fecha (ej: 16 dic)"></div>
+        <label class="date-filter"><span>Fecha</span><input type="date" id="drawerDate"></label>
+      </div>
+      <ul class="saved-list" id="savedList"></ul>
+      <div class="sheet-foot">
+        <button class="btn btn-ghost" id="btnBackup" data-icon="download"><span>Descargar respaldo</span></button>
+        <button class="btn btn-ghost" id="btnRestore" data-icon="upload"><span>Restaurar</span></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal hidden" id="modal"><div class="modal-card" id="modalCard"></div></div>
+  <div class="toasts" id="toasts"></div>
+  <input type="file" id="fileImport" accept="application/json,.json" hidden>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
